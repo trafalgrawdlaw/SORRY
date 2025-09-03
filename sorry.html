@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>For My Love ❤</title><style>
+body{margin:0;font-family:'Poppins',sans-serif;text-align:center;background:linear-gradient(135deg,#ff9a9e,#fad0c4);color:#333;overflow:hidden;display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column}
+h1{font-size:3em;color:#d63384;animation:fadeIn 2s ease-in-out}
+p{font-size:1.5em;margin:20px 0}
+.btn{display:inline-block;margin:20px;padding:15px 30px;background:#ff4d6d;color:#fff;font-size:1.2em;border-radius:30px;text-decoration:none;transition:.3s;position:relative;cursor:pointer}
+.btn:hover{background:#d63384}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.falling-heart{position:fixed;top:-10px;font-size:2rem;animation:fall linear}
+@keyframes fall{to{transform:translateY(100vh);opacity:0}}
+#loveMessage{display:none;font-size:3em;color:#fff;text-shadow:2px 2px 10px #000;animation:fadeIn 2s ease-in-out}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+</style></head><body>
+<h1 id="title">I'm Sorry 💔</h1>
+<p id="question">You are my world.<br>I can’t imagine life without you.<br>Shall I ask you something? 💕</p>
+<button class="btn" id="nextBtn">Next ➡</button>
+<h1 id="loveMessage">I Love You ❤</h1>
+<canvas id="fireworks"></canvas>
+
+<script>
+let step=0;
+const questions=["Do you still love me? 💖","Will you always stay by my side? 🌍","Will you smile for me right now? 😊","Can we start fresh together? ✨","Will You Forgive Me? 💕"];
+const q=document.getElementById("question");
+const btn=document.getElementById("nextBtn");
+const loveMessage=document.getElementById("loveMessage");
+btn.addEventListener("click",()=>{if(step<questions.length-1){q.innerHTML=questions[step];step++;}else{q.innerHTML=questions[step];btn.innerHTML="Yes, I Forgive You ❤";btn.id="forgiveBtn";btn.onclick=showLove;btn.addEventListener("mousemove",e=>{const rect=btn.getBoundingClientRect();if(Math.random()<0.7){btn.style.left=Math.random()(window.innerWidth-rect.width)+"px";btn.style.top=Math.random()(window.innerHeight-rect.height)+"px"}})}});
+
+// Falling hearts
+setInterval(()=>{const h=document.createElement("div");h.innerHTML="💖";h.classList.add("falling-heart");h.style.left=Math.random()*100+"vw";h.style.animationDuration=(Math.random()*2+3)+"s";document.body.appendChild(h);setTimeout(()=>{h.remove()},5000)},800);
+
+// Fireworks when she forgives
+function showLove(){
+  loveMessage.style.display="block";
+  startFireworks();
+}
+
+// Fireworks effect
+const canvas=document.getElementById("fireworks"),ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+let particles=[];
+function Particle(x,y,color){this.x=x;this.y=y;this.color=color;this.radius=2;this.vx=Math.random()*6-3;this.vy=Math.random()*6-3;this.life=100;}
+Particle.prototype.update=function(){this.x+=this.vx;this.y+=this.vy;this.life--;};
+function startFireworks(){setInterval(()=>{let x=Math.random()*canvas.width,y=Math.random()*canvas.height/2,color="hsl("+Math.random()*360+",100%,50%)";for(let i=0;i<100;i++){particles.push(new Particle(x,y,color));}},500);}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach((p,i)=>{p.update();ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();if(p.life<=0)particles.splice(i,1)});requestAnimationFrame(animate);}animate();
+</script>
+</body></html>
